@@ -1,0 +1,162 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📖 Book Details</h2>
+        <button class="btn btn-outline-secondary" routerLink="/books">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </button>
+    </div>
+
+    <div *ngIf="book" class="row g-4">
+        <!-- Basic Information Card -->
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📋 Basic Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Title</label>
+                        <p class="mb-0"><strong>{{ book.title }}</strong></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Author</label>
+                        <p class="mb-0"><strong>{{ book.author }}</strong></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">ISBN</label>
+                        <p class="mb-0"><strong>{{ book.isbn }}</strong></p>
+                    </div>
+                    <div class="mb-0">
+                        <label class="text-muted small">Publishers</label>
+                        <p class="mb-0"><strong>{{ book.publishers }}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category & Subject Card -->
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">🏷️ Category & Subject</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Category</label>
+                        <p class="mb-0"><strong>{{ book.category }}</strong></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Subject</label>
+                        <p class="mb-0"><strong>{{ book.subject }}</strong></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Class</label>
+                        <p class="mb-0"><strong>{{ book.class }}</strong></p>
+                    </div>
+                    <div class="mb-0">
+                        <label class="text-muted small">Language</label>
+                        <p class="mb-0"><strong>{{ book.language }}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Card -->
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">📦 Inventory</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Total Copies</label>
+                        <p class="mb-0"><strong>{{ book.copies }}</strong></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Available Copies</label>
+                        <p class="mb-0">
+                            <strong>{{ book.available }}</strong>
+                            <span class="badge" [ngClass]="book.available > 0 ? 'bg-success' : 'bg-danger'" class="ms-2">
+                                {{ book.available > 0 ? 'In Stock' : 'Out of Stock' }}
+                            </span>
+                        </p>
+                    </div>
+                    <div class="mb-0">
+                        <label class="text-muted small">Status</label>
+                        <p class="mb-0">
+                            <span class="badge" [ngClass]="book.status === 'Available' ? 'bg-success' : (book.status === 'On Order' ? 'bg-warning' : 'bg-danger')">
+                                {{ book.status }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Publication Card -->
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">📅 Publication Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Published Year</label>
+                        <p class="mb-0"><strong>{{ book.year }}</strong></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Price</label>
+                        <p class="mb-0"><strong>₹{{ book.price }}</strong></p>
+                    </div>
+                    <div class="mb-0">
+                        <label class="text-muted small">Created At</label>
+                        <p class="mb-0"><strong>{{ book.created_at | date:'medium' }}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description Card -->
+        <div class="col-lg-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">📝 Description</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0" style="line-height: 1.6;">{{ book.description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Updated At Card -->
+        <div class="col-lg-12">
+            <div class="card shadow-sm bg-light">
+                <div class="card-body">
+                    <small class="text-muted">
+                        Last updated: <strong>{{ book.updated_at | date:'medium' }}</strong>
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Rating Component -->
+        <!-- <div class="col-lg-12">
+            <app-book-rating [bookId]="id"></app-book-rating>
+        </div> -->
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-4 mb-4">
+        <button class="btn btn-primary btn-lg me-2" (click)="editBook()">
+            <i class="bi bi-pencil"></i> Edit Book
+        </button>
+        <button class="btn btn-outline-secondary btn-lg" routerLink="/books">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </button>
+    </div>
+
+    <div *ngIf="!book" class="alert alert-warning">
+        Loading book details...
+    </div>
+</div>
+

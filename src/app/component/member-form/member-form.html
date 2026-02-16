@@ -1,0 +1,189 @@
+<div class="container">
+  <h2 class="md-4">{{id ? 'Edit Member' : 'Add Member'}}</h2>
+  <form [formGroup]="memberForm" (ngSubmit)="onSubmit()">
+    <div class="card-mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Personal Information</h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-4">
+            <label class="form-label">First Name</label>
+            <input class="form-control" formControlName="firstName" placeholder="Enter a FullName" [ngClass]="{'is-invalid' : submitted && f['firstName'].errors}">
+            <div *ngIf="submitted && f['firstName'].errors">
+              <div *ngIf="f['firstName'].errors['required']">
+                Full Name is Required.
+              </div>
+            </div>
+          </div>
+
+             <div class="col-sm-4">
+            <label class="form-label">Middle Name</label>
+            <input class="form-control" formControlName="middleName" placeholder="Enter a MiddleName" [ngClass]="{'is-invalid' : submitted && f['middleName'].errors}">
+            <div *ngIf="submitted && f['middleName'].errors">
+              <div *ngIf="f['middleName'].errors['required']">
+                Full Name is Required.
+              </div>
+            </div>
+          </div>
+
+             <div class="col-sm-4">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" formControlName="lastName" placeholder="Enter a LastName" [ngClass]="{'is-invalid' : submitted && f['lastName'].errors}">
+            <div *ngIf="submitted && f['lastName'].errors">
+              <div *ngIf="f['lastName'].errors['required']">
+                Last Name is Required.
+              </div>
+            </div>
+          </div>
+             
+          <div class="col-md-6">
+             <label class="form-label">Student ID</label>
+             <input class="form-control" formControlName="studentId" placeholder="Enter a studentId" [ngClass]="{'is-invalid' : submitted && f['studentId'].errors}">
+             <div *ngIf="submitted && f['studentId'].errors">
+              <div *ngIf="f['studentId'].errors['required']">
+                Student ID is Required.
+              </div>
+             </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Date of Brith</label>
+            <input class="form-control" formControlName="dob" placeholder="Enter a DOB" [ngClass]="{'is-invalid' : submitted && f['dob'].errors}">
+            <div *ngIf="submitted && f['dob'].errors">
+              <div *ngIf="f['dob'].errors['required']">
+                Date of Birth is Required.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div class="card-md-4">
+            <div class="card-header bg-info text-white">
+            <h5>Academic Information</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <label class="form-label">Grade <span class="text-danger">*</span></label>
+                <select class="form-select" formControlName="grade" [ngClass]="{'is-invalid' : submitted && f['grade'].errors}">
+                  <option value="">Select Grade</option>
+                  <option *ngFor="let grade of grades" [value]="grade">{{grade}}</option>
+                </select>
+                <div *ngIf="submitted && f['grade'].errors">
+                  <div *ngIf="f['grade'].errors['required']">
+                    Grade is Required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Section <span class="text-danger">*</span></label>
+                <select class="form-select" formControlName="section" [ngClass]="{'is-invalid' : submitted && f['section'].errors}">
+                  <option value="">Select section</option>
+                  <option *ngFor="let section of sections" [value]="section">{{section}}</option>
+                </select>
+                <div *ngIf="submitted && f['section'].errors">
+                  <div *ngIf="f['section'].errors['required']">
+                    Section is Required.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-md-4">
+            <div class="card-header bg-success text-white">
+              <h5 class="mb-0">Addresses</h5>
+            </div>
+
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <label class="form-label">Address 1 <span class="text-danger">*</span></label>
+                  <input class="form-control" formControlName="address1" placeholder="House no., Building, Street" [ngClass]="{'is-invalid' : submitted && f['address1'].errors}">
+                  <div *ngIf="submitted && f['address1'].errors">
+                    <div *ngIf="f['address1'].errors['required']">
+                      Address 1 is Required.
+                    </div>
+                  </div>
+                </div>
+
+                   <div class="col-md-6">
+                  <label class="form-label">Address 2 <span class="text-danger">*</span></label>
+                  <input class="form-control" formControlName="address2" placeholder="Apartment, suite, etc. (optional)" [ngClass]="{'is-invalid' : submitted && f['address-2'].errors}">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">City <span class="text-danger">*</span></label>
+                  <input class="form-control" formControlName="city" placeholder="Enter a city" [ngClass]="{'is-invalid' : submitted && f['city'].errors}">
+                  <div *ngIf="submitted && f['city'].errors">
+                    <div *ngIf="f['city'].errors['required']">
+                      City is Required.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">States <span class="text-danger">*</span></label>
+                  <input class="form-control" formControlName="city" placeholder="Enter a status" [ngClass]="{'is-invalid' : submitted && f['status'].errors}">
+                  <div *ngIf="submitted && f['status'].errors">
+                    <div *ngIf="f['status'].errors['required']">
+                      Status is Required.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Pin Code <span class="text-danger">*</span></label>
+                  <input class="form-control" formControlName="code" placeholder="Enter a city" [ngClass]="{'is-invalid' : submitted && f['code'].errors}">
+                  <div *ngIf="submitted && f['code'].errors">
+                    <div *ngIf="f['code'].errors['required']">
+                      Pin Code is Required.
+                    </div>
+                    <div *ngIf="f['code'].errors['pattern']">
+                      PinCode must be 5-6 digits.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Country<span class="text-danger">*</span></label>
+                  <input class="form-control" formControlName="country" placeholder="Enter a city" [ngClass]="{'is-invalid' : submitted && f['country'].errors}">
+                  <div *ngIf="submitted && f['country'].errors">
+                    <div *ngIf="f['country'].errors['required']">
+                      Country is Required.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-md-4">
+            <div class="card-header bg-success text-white">
+              <h5>Status</h5>
+            </div>
+
+            <div class="card-body">
+              <div class="form-check form-switch">
+                <div class="form-check-input" type="checkbox" formControlName="active" id="activeCheck">
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-circle"> {{id ? 'Update Member' : 'Create Member'}}</i>
+              </button>
+
+              <button type="button" class="btn btn-outline-secondary btn-lg" (click)="cancel()">
+                <i class="bi bi-x-circle"></i> Cancel
+              </button>
+            </div>
+          </div>
+  </form>
+</div>

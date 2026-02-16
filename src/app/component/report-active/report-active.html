@@ -1,0 +1,6 @@
+<div class="report-active">
+    <h3>Active Loan</h3>
+    <ul>
+        <li *ngFor="let a of active">{{a.bookId}} -issue to {{a.memberId}} due to {{a.dueDate }}</li>
+    </ul>
+</div>

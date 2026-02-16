@@ -1,0 +1,9 @@
+<div class="member-reports">
+    <h2>Member History of {{memberId}}</h2>
+    <ul>
+        <li *ngFor="let r of history">
+           {{r.bookId}} - {{r.issuedAt}} --
+           {{r.returedAt}} || {{' Not retured '}}
+        </li>
+    </ul>
+</div>

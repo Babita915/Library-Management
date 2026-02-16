@@ -1,0 +1,99 @@
+<div class="loan-issue container mt-4">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h2>📚 Issue Book to Student</h2>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">📖 Book Selection</h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 mb-4">
+        <!-- Class Dropdown -->
+        <div class="col-md-3">
+          <label class="form-label">Class <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="selectedClass" (change)="onClassChange(selectedClass)">
+            <option value="">Select Class</option>
+            <option *ngFor="let cls of classes" [value]="cls">{{ cls }}</option>
+          </select>
+        </div>
+
+        <!-- Subject Dropdown (depends on Class) -->
+        <div class="col-md-3">
+          <label class="form-label">Subject <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="selectedSubject" (change)="onSubjectChange(selectedSubject)" [disabled]="!selectedClass">
+            <option value="">Select Subject</option>
+            <option *ngFor="let subj of subjects" [value]="subj">{{ subj }}</option>
+          </select>
+          <small class="text-muted" *ngIf="!selectedClass">Select a class first</small>
+        </div>
+
+        <!-- Author Dropdown (depends on Subject) -->
+        <div class="col-md-3">
+          <label class="form-label">Author <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="selectedAuthor" (change)="onAuthorChange(selectedAuthor)" [disabled]="!selectedSubject">
+            <option value="">Select Author</option>
+            <option *ngFor="let auth of authors" [value]="auth">{{ auth }}</option>
+          </select>
+          <small class="text-muted" *ngIf="!selectedSubject">Select a subject first</small>
+        </div>
+
+        <!-- Book Dropdown (depends on Author) -->
+        <div class="col-md-3">
+          <label class="form-label">Book <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="selectedBook" [disabled]="!selectedAuthor">
+            <option value="">Select Book</option>
+            <ng-container *ngFor="let title of books">
+              <option *ngIf="title.grade === selectedClass && title.subject === selectedSubject && title.author === selectedAuthor" 
+                [value]="title.id">
+                {{ title.title }} (Available: {{ title.available }})
+              </option>
+            </ng-container>
+          </select>
+          <small class="text-muted" *ngIf="!selectedAuthor">Select an author first</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Selection Card -->
+  <div class="card shadow-sm mt-4">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0">👤 Student Information</h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <!-- Student Dropdown -->
+        <div class="col-md-6">
+          <label class="form-label">Student <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="selectedStudent" (change)="onStudentChange(selectedStudent)">
+            <option value="">Select Student</option>
+            <option *ngFor="let student of students" [value]="student.id">
+               {{ student.firstName }} {{ student.lastName }} (ID: {{ student.studentId }}) 
+            </option>
+          </select>
+        </div>
+
+        <!-- Due Date -->
+        <div class="col-md-6">
+          <label class="form-label">Due Date <span class="text-danger">*</span></label>
+          <input class="form-control" type="date" [(ngModel)]="dueDate" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="mt-4 mb-4">
+    <button 
+      class="btn btn-primary btn-lg me-2" 
+      (click)="issue()"
+      [disabled]="!selectedStudent || !selectedBook || !dueDate"
+    >
+      <i class="bi bi-check-circle"></i> Issue Book
+    </button>
+    <button class="btn btn-outline-secondary btn-lg" (click)="reset()">
+      <i class="bi bi-arrow-clockwise"></i> Reset
+    </button>
+  </div>
+</div>

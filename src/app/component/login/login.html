@@ -1,0 +1,23 @@
+<div class="container">
+    <h2>Login Form</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <input formControlName="email" [ngClass]="{'is-invalid' : submitted && f['email'].errors}">
+        <div *ngIf="submitted && f['email'].errors">
+         <div *ngIf="f['email'].errors['required']">
+            Email is Required.
+         </div> 
+        </div>
+        <br><br>
+        <input formControlName="password" [ngClass]="{'is-invalid' : submitted && f['password'].errors}">
+        <div *ngIf="submitted && f['password'].errors">
+            <div *ngIf="f['password'].errors['required']">
+                Password is Required.
+            </div>
+            <div *ngIf="f['password'].errors['minLength']">
+                Password must be at least 4 characters long.
+            </div>
+        </div>
+
+        <button class="btn btn-primary">Login</button>
+    </form>
+</div>

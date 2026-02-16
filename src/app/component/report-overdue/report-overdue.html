@@ -1,0 +1,9 @@
+<div class="report-dueDate">
+    <h2>OverDue Loans</h2>
+    <ul>
+        <li *ngFor="let l of dueDate">
+            {{l.bookId}} - issued to {{l.memberId}} - 
+            due: {{l.dueDate}}
+        </li>
+    </ul>
+</div>

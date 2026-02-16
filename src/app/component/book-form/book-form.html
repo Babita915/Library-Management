@@ -1,0 +1,284 @@
+<div class="container">
+    <h2>{{ id ? 'Edit' : 'Add New Book' }}</h2>
+
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+        
+        <!-- BASIC INFO -->
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Basic Information</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <!-- Title -->
+                    <div class="col-md-6">
+                        <label class="form-label">Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="title"
+                               [ngClass]="{'is-invalid': submitted && f['title'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['title'].errors">
+                            Title is required.
+                        </div>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="col-md-6">
+                        <label class="form-label">Author <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="author"
+                               [ngClass]="{'is-invalid': submitted && f['author'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['author'].errors">
+                            Author is required.
+                        </div>
+                    </div>
+
+                    <!-- ISBN -->
+                    <div class="col-md-6">
+                        <label class="form-label">ISBN <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="isbn"
+                               placeholder="ISBN (10–17 digits with hyphens)"
+                               [ngClass]="{'is-invalid': submitted && f['isbn'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['isbn'].errors">
+                            <div *ngIf="f['isbn'].errors['required']">ISBN is required.</div>
+                            <div *ngIf="f['isbn'].errors['pattern']">Invalid ISBN format.</div>
+                        </div>
+                    </div>
+
+                    <!-- Publisher -->
+                    <div class="col-md-6">
+                        <label class="form-label">Publisher <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="publisher"
+                               [ngClass]="{'is-invalid': submitted && f['publisher'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['publisher'].errors">
+                            Publisher is required.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY & SUBJECT -->
+        <div class="card mb-3">
+            <div class="card-header bg-danger text-white">
+                <h5>Category & Subject</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <!-- Category -->
+                    <div class="col-md-4">
+                        <label class="form-label">Category <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="category"
+                               [ngClass]="{'is-invalid': submitted && f['category'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['category'].errors">
+                            Category is required.
+                        </div>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="col-md-4">
+                        <label class="form-label">Subject <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="subject"
+                               [ngClass]="{'is-invalid': submitted && f['subject'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['subject'].errors">
+                            Subject is required.
+                        </div>
+                    </div>
+
+                    <!-- Class / Grade -->
+                    <div class="col-md-4">
+                        <label class="form-label">Class <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="grade"
+                               [ngClass]="{'is-invalid': submitted && f['grade'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['grade'].errors">
+                            Class is required.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- INVENTORY -->
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">
+                <h5>📦 Availability & Inventory</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <!-- Total Copies -->
+                    <div class="col-md-4">
+                        <label class="form-label">Total Copies <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control"
+                               formControlName="copies"
+                               [ngClass]="{'is-invalid': submitted && f['copies'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['copies'].errors">
+                            Total copies required.
+                        </div>
+                    </div>
+
+                    <!-- Available -->
+                    <div class="col-md-4">
+                        <label class="form-label">Available Copies <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control"
+                               formControlName="available"
+                               [ngClass]="{'is-invalid': submitted && f['available'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['available'].errors">
+                            Available copies required.
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-4">
+                        <label class="form-label">Status <span class="text-danger">*</span></label>
+                        <select class="form-select"
+                                formControlName="status"
+                                [ngClass]="{'is-invalid': submitted && f['status'].errors}">
+                            <option value="">Select Status</option>
+                            <option *ngFor="let stat of bookStatus" [value]="stat">{{ stat }}</option>
+                        </select>
+                        <div class="invalid-feedback" *ngIf="submitted && f['status'].errors">
+                            Status is required.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- PUBLICATION DETAILS -->
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h5>📅 Publication Details</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <!-- Year -->
+                    <div class="col-md-4">
+                        <label class="form-label">Published Year <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control"
+                               formControlName="year"
+                               [ngClass]="{'is-invalid': submitted && f['year'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['year'].errors">
+                            Published year required.
+                        </div>
+                    </div>
+
+                    <!-- Language -->
+                    <div class="col-md-4">
+                        <label class="form-label">Language <span class="text-danger">*</span></label>
+                        <select class="form-select"
+                                formControlName="language"
+                                [ngClass]="{'is-invalid': submitted && f['language'].errors}">
+                            <option value="">Select Language</option>
+                            <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+                        </select>
+                        <div class="invalid-feedback" *ngIf="submitted && f['language'].errors">
+                            Language required.
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-md-4">
+                        <label class="form-label">Price <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control"
+                               formControlName="price"
+                               [ngClass]="{'is-invalid': submitted && f['price'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['price'].errors">
+                            Price is required.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDITIONAL -->
+        <div class="card mb-3">
+            <div class="card-header bg-secondary text-white">
+                <h5>📝 Additional Details</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <!-- Cover URL -->
+                    <div class="col-md-6">
+                        <label class="form-label">Book Cover URL <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control"
+                               formControlName="cover"
+                               [ngClass]="{'is-invalid': submitted && f['cover'].errors}">
+                        <div class="invalid-feedback" *ngIf="submitted && f['cover'].errors">
+                            Cover URL required.
+                        </div>
+                    </div>
+
+                    <!-- Timestamps -->
+                    <div class="col-md-6">
+                        <label class="form-label">Timestamps</label>
+
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <small class="text-muted">Created:</small>
+                                <input type="date"
+                                       class="form-control form-control-sm"
+                                       formControlName="created_at"
+                                       readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted">Updated:</small>
+                                <input type="date"
+                                       class="form-control form-control-sm"
+                                       formControlName="updated_at"
+                                       readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="col-12 mt-3">
+                    <label class="form-label">Description <span class="text-danger">*</span></label>
+                    <textarea rows="4"
+                              class="form-control"
+                              formControlName="description"
+                              [ngClass]="{'is-invalid': submitted && f['description'].errors}"></textarea>
+
+                    <div class="invalid-feedback d-block" *ngIf="submitted && f['description'].errors">
+                        Description is required.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="mt-4 mb-4">
+            <button type="submit" class="btn btn-primary btn-lg me-2">
+                <i class="bi bi-check-circle"></i> 
+                {{ id ? 'Update Book' : 'Create Book' }}
+            </button>
+
+            <button type="button" class="btn btn-outline-secondary btn-lg" routerLink="/books">
+                <i class="bi bi-x-circle"></i> Cancel
+            </button>
+        </div>
+
+    </form>
+
+</div>

@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white" routerLink="/dashboard">Library App</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a></li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/books" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Books</a></li>
+        <li *ngIf="isLibrarianOrAdmin()" class="nav-item">
+          <a class="nav-link" routerLink="/members" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Members</a></li>
+        <li *ngIf="isAdmin()" class="nav-item">
+          <a class="nav-link" routerLink="/users" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Users</a></li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/loans/issue" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Issue Book</a></li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/loans/return" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Return Book</a></li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/reports/overdue" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Reports</a></li>
+      </ul>
+      <div class="d-flex">
+        <button (click)="logout()" class="btn btn-outline-light">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- contextual sub-navigation based on current route -->
+<nav *ngIf="subNavLinks.length" class="navbar navbar-expand-sm navbar-light bg-light border-bottom">
+  <div class="container-fluid">
+    <ul class="navbar-nav">
+      <li *ngFor="let s of subNavLinks" class="nav-item me-2">
+        <a class="nav-link p-1" [routerLink]="s.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [title]="s.tooltip">
+          <span class="me-1">{{ s.icon || '•' }}</span>
+          {{ s.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

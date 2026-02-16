@@ -1,0 +1,107 @@
+<div class="loan-return container-fluid">
+    <div class="d-flex align-items-center justify-content-between">
+        <h3>Loan & Return</h3>
+        <div class="d-flex gap-2 align-items-center">
+            <input type="text" class="form-control" placeholder="Search by book ID or member ID"
+                [(ngModel)]="searchQuery">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="overdueOnly" [(ngModel)]="showOnlyOverdue">
+                <label class="form-check-label" for="overdueOnly">Show OverDue</label>
+            </div>
+
+            <button class="btn btn-outline-secondary" (click)="loanAllLoans()">Refresh</button>
+            <div class="ms-2 small text-muted d-flex align-items-center">
+                <i class="bi bi-info-circle-fill me-1" title="Fine id {{fineRate}} per overdue day"></i>
+                Fine: {{fineRate}}/day
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7 mb-4">
+            <div class="card">
+                <div class="card-header justify-content-between align-items-center">
+                    <strong>Current Loans</strong>
+                    <span class="badge bg-primary">{{currentLoans.length}}</span>
+                </div>
+
+                <div class="card-body">
+                    <div *ngIf="isLoading" class="text-center">Loading loans...</div>
+                    <div *ngIf="!isLoading && currentLoans.length === 0" class="text-center">No Active Loan</div>
+                    <div *ngIf="!isLoading && currentLoans.length > 0" class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Book ID</th>
+                                    <th>Member</th>
+                                    <th>Issued</th>
+                                    <th>Due</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let loan of currentLoans"
+                                    [hidden]="!matchesSearch(loan) || (showOnlyOverdue && !loan.isOverdue)">
+                                    <td><i class="bi bi-book"></i></td>
+                                    <td><a [routerLink]="['/books', loan.bookId]"
+                                            class="text-decoration-none">{{loan.memberName}}</a>
+                                        <div class="small text-muted">{{loan.memberClass}}</div>
+                                    </td>
+                                    <td>{{loan.issuedAtFormatted}}</td>
+                                    <td>{{loan.dueDateFormatted}}
+                                        <span *ngIf="loan.overdueDays > 0" class="badge bg-danger ms-2">OverDue:
+                                            {{loan.overdueDays}}d</span>
+                                        <div *ngIf="loan.computedFine > 0" class="small text-danger">Fine:
+                                            {{loan.computedFine}}</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-warning text-dark">{{loan.status || 'OUT'}}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-success" (click)="returnLoan(loan.id)">
+                                            <i class="bi bi-arrow-counterclockwise"></i>Return
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <strong>Loan History</strong>
+                    <span class="badge bg-secondary">{{loanHistory.length}}
+                        </span>
+                        </div>
+                        <div class="card-body">
+                            <div *ngIf="!isLoading && loanHistory.length === 0"
+                            class="p-3 text-center text-muted">No History Available</div>
+                            <ul class="list-group list-group-flush" 
+                            *ngIf="!isLoading && loanHistory.length > 0">
+                            <li *ngFor="let l of loanHistory | slice:0:50" class="list-group-item">
+                                <div class="d-flex justify-content-between"></div>
+                                <div>
+                               <div><strong>{{l.bookId}}</strong> - <small class="text-muted">{{l.memberId}}</small></div>
+                               <div class="small text-muted">Issued:
+                               {{l.issuedAtFormatted}} . Returned:
+                               {{l.returnedAtFormatted}}</div>
+                               </div>
+                               <div class="text-end">
+                                <span cllass="badge bg-light text-dark">
+                                    {{l.returnedAtFormatted ? 'Returnde' : '-'}}
+                                </span>
+                               </div>
+                            </li>
+                        </ul>
+                        </div>
+            </div>
+        </div>
+    </div>
+</div>

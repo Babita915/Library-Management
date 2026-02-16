@@ -1,0 +1,97 @@
+<form [formGroup]="userForm" (ngSumbit)="addUser()" novalidate>
+    <div class="row">
+        <div class="col-md-6">
+            <label class="form-label">Name</label>
+            <input class="form-control" formControlName="name" placeholder="Enter a name" [ngClass]="{'is-invalid' : submitted && f['name'].errors}">
+            <div *ngIf="submitted && f['name'].errors">
+                <div *ngIf="f['name'].errors['required']">
+                    Name is Required.
+                </div>
+            </div>
+        </div>
+    <br><br>
+    <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input class="form-control" formControlName="email" placeholder="Enter a Email" [ngClass]="{'is-invalid' : submitted && f['email'].errors}">
+        <div *ngIf="submitted && f['email'].errors">
+            <div *ngIf="f['email'].errors['required']">
+                Email is Required.
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <div class="col-md-6">
+        <label class="form-label">Password</label>
+        <input class="form-control" formControlName="password" placeholder="Enter a Password" [ngClass]="{'is-invalid' : submitted && f['password'].errors}">
+        <div *ngIf="submitted && f['password'].errors">
+            <div *ngIf="f['password'].errors['required']">
+                Password is Required.
+            </div>
+            <div *ngIf="f['password'].errors?.['minlength']" style="color: red">
+                Password cannot be more than 20 characters.
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <div class="col-md-6">
+        <label class="form-label">Phone Number</label>
+        <input class="form-control" formControlName="cellNumber" placeholder="Enter a CellNumber" [ngClass]="{'is-invalid' : submitted && f['cellNumber'].errors}">
+        <div *ngIf="submitted && f['cellNumber'].errors">
+            <div *ngIf="f['cellNumber'].errors['required']">
+                Phone Number is Required.
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <div class="col-md-6">
+        <label class="form-label">Role</label>
+        <input class="form-control" formControlName="role" placeholder="Enter a role" [ngClass]="{'is-invalid' : submitted && f['role'].errors}">
+        <div *ngIf="submitted && f['role'].errors">
+            <div *ngIf="f['role'].errors['required']">
+                Role is Required.
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <div class="col-md-6">
+  <label class="form-label">Married Status</label>
+  
+  <select class="form-control" formControlName="marriedStatus"
+    [ngClass]="{ 'is-invalid': submitted && f['marriedStatus'].errors }">
+
+    <option value="">-- Select Status --</option>
+    <option value="SINGLE">Single</option>
+    <option value="MARRIED">Married</option>
+    <option value="DIVORCED">Divorced</option>
+    <option value="WIDOWED">Widowed</option>
+  </select>
+
+  <div *ngIf="submitted && f['marriedStatus'].errors">
+    <div *ngIf="f['marriedStatus'].errors['required']" style="color: red">
+      Married Status is Required.
+    </div>
+  </div>
+</div>
+
+    <br><br>
+    <div class="col-md-6">
+        <label class="form-label">Create At</label>
+        <input class="form-control" formControlName="createAt" placeholder="Enter a CreateAt" [ngClass]="{'is-invalid' : submitted && f['createAt'].errors}">
+        <div *ngIf="submitted && f['createAt'].errors">
+            <div *ngIf="f['createAt'].errors['required']">
+                CreateAt is Required.
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <div class="col-md-6">
+        <label class="form-label">Updated At</label>
+        <input class="form-control" formControlName="updateAt" placeholder="Enter a updateAt" [ngClass]="{'is-invalid' : submitted && f['updateAt'].errors}">
+        <div *ngIf="submitted && f['updateAt'].errors">
+            <div *ngIf="f['updateAt'].errors['required']">
+                Update is required.
+            </div>
+        </div>
+    </div>
+    </div>
+</form>
